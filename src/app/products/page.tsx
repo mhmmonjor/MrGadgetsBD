@@ -1,7 +1,5 @@
-
 "use client";
-
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -74,7 +72,7 @@ type SortOption =
   | "name"
   | "rating";
 
-export default function ProductsPage() {
+function ProductsPageContent() {
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get("category") || "All";
   const searchParam = searchParams.get("search") || "";
@@ -807,8 +805,8 @@ export default function ProductsPage() {
                     >
                       <div
                         className={`relative overflow-hidden bg-slate-50 ${view === "list"
-                            ? "h-52 sm:h-48 sm:w-56 sm:shrink-0"
-                            : "aspect-square"
+                          ? "h-52 sm:h-48 sm:w-56 sm:shrink-0"
+                          : "aspect-square"
                           }`}
                       >
                         <Link
@@ -841,8 +839,8 @@ export default function ProductsPage() {
                           aria-label="Toggle wishlist"
                           onClick={() => toggleWishlist(product.id)}
                           className={`absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border shadow-sm transition sm:right-3 sm:top-3 sm:h-9 sm:w-9 ${wishlist.includes(product.id)
-                              ? "border-red-100 bg-red-50 text-red-500"
-                              : "border-slate-200 bg-white/90 text-slate-500 hover:text-red-500"
+                            ? "border-red-100 bg-red-50 text-red-500"
+                            : "border-slate-200 bg-white/90 text-slate-500 hover:text-red-500"
                             }`}
                         >
                           <Heart
@@ -897,8 +895,8 @@ export default function ProductsPage() {
                             type="button"
                             onClick={() => toggleCart(product.id)}
                             className={`flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition sm:text-sm ${cart.includes(product.id)
-                                ? "border border-emerald-200 bg-emerald-50 text-emerald-700"
-                                : "bg-blue-600 text-white hover:bg-blue-700"
+                              ? "border border-emerald-200 bg-emerald-50 text-emerald-700"
+                              : "bg-blue-600 text-white hover:bg-blue-700"
                               }`}
                           >
                             {cart.includes(product.id) ? (
@@ -1007,6 +1005,21 @@ export default function ProductsPage() {
           </div>
         </div>
       )}
+
     </div>
+  );
+
+}
+export default function ProductsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center">
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
+        </div>
+      }
+    >
+      <ProductsPageContent />
+    </Suspense>
   );
 }
