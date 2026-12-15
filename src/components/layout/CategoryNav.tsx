@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 
-const categories = [
+export const categories = [
   {
     name: "Apple Products",
     href: "/category/smartphones",
@@ -13,8 +13,15 @@ const categories = [
       { name: "iPhone", href: "/category/smartphones" },
       { name: "iPad", href: "/category/computing" },
       { name: "MacBook", href: "/category/computing" },
-      { name: "Apple Watch", href: "/category/wearables" },
+      { name: "Mac mini", href: "/category/computing" },
+      { name: "Apple Adapter", href: "/category/accessories" },
       { name: "AirPods", href: "/category/audio-gadgets" },
+      { name: "EarPods", href: "/category/audio-gadgets" },
+      { name: "Apple Watch", href: "/category/wearables" },
+      { name: "AirTag", href: "/category/accessories" },
+      { name: "iMac", href: "/category/computing" },
+      { name: "Mac Studio", href: "/category/computing" },
+      { name: "AirPods Max", href: "/category/audio-gadgets" },
     ],
   },
   {
@@ -91,21 +98,16 @@ export default function CategoryNav() {
   const [openCategory, setOpenCategory] = useState<string | null>(null);
 
   return (
-    <nav
-      className="relative z-50 w-full border-b border-slate-200 bg-white shadow-sm"
-      onKeyDown={(event) => {
-        if (event.key === "Escape") setOpenCategory(null);
-      }}
-    >
-      <div className="mx-auto max-w-[1440px] px-3 sm:px-6">
-        <div className="flex min-h-12 flex-wrap items-center gap-1">
+    <nav className="relative z-40 hidden w-full border-b border-slate-200 bg-white shadow-sm md:block">
+      <div className="mx-auto max-w-7xl px-4 lg:px-6">
+        <div className="flex min-h-12 items-center justify-between gap-1">
           {categories.map((category) => {
             const isOpen = openCategory === category.name;
 
             return (
               <div
                 key={category.name}
-                className="group relative shrink-0"
+                className="relative"
                 onMouseEnter={() => setOpenCategory(category.name)}
                 onMouseLeave={() => setOpenCategory(null)}
               >
@@ -116,7 +118,7 @@ export default function CategoryNav() {
                   onClick={() =>
                     setOpenCategory(isOpen ? null : category.name)
                   }
-                  className={`flex min-h-12 items-center gap-1.5 border-b-2 px-2.5 text-xs font-semibold transition sm:px-3 sm:text-[13px] ${
+                  className={`flex min-h-12 items-center gap-1.5 border-b-2 px-2 text-xs font-semibold transition lg:px-3 lg:text-sm ${
                     isOpen
                       ? "border-blue-600 text-blue-700"
                       : "border-transparent text-slate-700 hover:border-blue-600 hover:text-blue-700"
@@ -125,14 +127,14 @@ export default function CategoryNav() {
                   {category.name}
                   <ChevronDown
                     size={14}
-                    className={`transition-transform duration-200 ${
+                    className={`transition-transform ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
                 </button>
 
                 <div
-                  className={`absolute left-0 top-full z-50 w-52 rounded-b-xl border border-slate-200 bg-white py-2 shadow-xl transition-all duration-150 ${
+                  className={`absolute left-0 top-full z-50 w-56 rounded-b-xl border border-slate-200 bg-white py-2 shadow-xl transition-all duration-150 ${
                     isOpen
                       ? "visible translate-y-0 opacity-100"
                       : "invisible translate-y-1 opacity-0"
@@ -141,7 +143,7 @@ export default function CategoryNav() {
                   <Link
                     href={category.href}
                     onClick={() => setOpenCategory(null)}
-                    className="block border-b border-slate-100 bg-slate-50 px-4 py-3 text-xs font-bold uppercase tracking-wide text-blue-700 transition hover:bg-blue-50"
+                    className="block border-b border-slate-100 bg-slate-50 px-4 py-3 text-xs font-bold uppercase tracking-wide text-blue-700 hover:bg-blue-50"
                   >
                     All {category.name}
                   </Link>
@@ -151,7 +153,7 @@ export default function CategoryNav() {
                       key={item.name}
                       href={item.href}
                       onClick={() => setOpenCategory(null)}
-                      className="block whitespace-normal px-4 py-2.5 text-sm text-slate-600 transition hover:bg-blue-50 hover:pl-5 hover:text-blue-700"
+                      className="block px-4 py-2.5 text-sm text-slate-600 transition hover:bg-blue-50 hover:pl-5 hover:text-blue-700"
                     >
                       {item.name}
                     </Link>

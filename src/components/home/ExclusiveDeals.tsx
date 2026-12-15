@@ -136,7 +136,7 @@ export default function ExclusiveDeals() {
   }
 
   return (
-    <section className="overflow-hidden bg-white py-14 sm:py-16 lg:py-20">
+    <section className="overflow-hidden bg-white py-14 sm:py-16 lg:py-10">
       <div className="mx-auto max-w-352.5 px-4 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-end justify-between gap-3 sm:mb-8">
           <div>

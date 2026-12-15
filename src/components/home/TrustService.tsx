@@ -41,7 +41,7 @@ const services = [
 
 export default function TrustService() {
   return (
-    <section className="bg-white py-14 sm:py-16 lg:py-20">
+    <section className="bg-white py-14 sm:py-16 lg:py-10">
       <div className="mx-auto max-w-352.5 px-4 sm:px-6 lg:px-8">
         {/* Section heading */}
         <div className="mx-auto mb-9 max-w-2xl text-center sm:mb-12">

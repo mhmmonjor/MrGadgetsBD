@@ -1,7 +1,5 @@
-
 "use client";
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ChevronLeft,
@@ -59,158 +57,202 @@ const services = [
     subtitle: "Convenient payment options",
     icon: Calculator,
     color: "text-violet-500",
-    href: "/payment",
+ 
   },
   {
     title: "Fast Home Delivery",
     subtitle: "Delivery across Bangladesh",
     icon: Truck,
     color: "text-amber-500",
-    href: "/delivery",
+  
   },
   {
     title: "Exchange Facility",
     subtitle: "Explore exchange options",
     icon: PackageCheck,
     color: "text-emerald-500",
-    href: "/exchange",
+   
   },
   {
     title: "Best Price Deals",
     subtitle: "Discover available offers",
     icon: BadgePercent,
     color: "text-rose-500",
-    href: "/offers",
+
   },
   {
     title: "After-Sales Service",
     subtitle: "We're here to help",
     icon: Headset,
     color: "text-orange-500",
-    href: "/support",
+
   },
 ];
 
 export default function HeroBanner() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
   const slide = slides[activeSlide];
 
+  useEffect(() => {
+    if (isPaused) return;
+
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % slides.length);
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
+
   const previousSlide = () => {
-    setActiveSlide((current) =>
-      current === 0 ? slides.length - 1 : current - 1
+    setActiveSlide(
+      (current) =>
+        (current - 1 + slides.length) % slides.length
     );
   };
 
   const nextSlide = () => {
-    setActiveSlide((current) => (current + 1) % slides.length);
+    setActiveSlide(
+      (current) => (current + 1) % slides.length
+    );
   };
 
   return (
-    <section className="bg-white px-3 pb-5 pt-4 sm:px-5 lg:px-8 lg:pb-7">
+    <section className="bg-white px-3 pb-3 pt-3 sm:px-5 sm:pb-5 lg:px-8 lg:pb-7">
       <div className="mx-auto max-w-352.5">
-        {/* Main banner + side promotions */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[2.45fr_1fr]">
-          {/* Main carousel */}
+
+        {/* MAIN BANNER + PROMOTIONS */}
+        <div className="grid grid-cols-1 gap-2 sm:gap-4 lg:grid-cols-[2.45fr_1fr]">
+
+          {/* MAIN HERO SLIDER */}
           <div
-            className={`relative isolate flex min-h-75 overflow-hidden rounded-lg bg-linear-to-br ${slide.background} sm:min-h-92.5 lg:aspect-[1.98/1] lg:min-h-0`}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onFocusCapture={() => setIsPaused(true)}
+            onBlurCapture={(event) => {
+              if (
+                !event.currentTarget.contains(
+                  event.relatedTarget
+                )
+              ) {
+                setIsPaused(false);
+              }
+            }}
+            aria-roledescription="carousel"
+            aria-label="Featured collections"
+            className={`relative isolate flex aspect-[1.85/1] w-full min-w-0 overflow-hidden rounded-md bg-linear-to-br sm:aspect-[2.3/1] sm:rounded-lg lg:aspect-[1.98/1] ${slide.background}`}
           >
-            {/* Text */}
-            <div className="relative z-10 flex w-[60%] flex-col justify-center px-5 py-8 sm:px-9 lg:w-[55%] lg:px-12">
-              <p className="mb-3 text-[9px] font-bold uppercase tracking-[0.16em] text-slate-600 sm:text-xs sm:tracking-[0.2em]">
+
+            {/* TEXT CONTENT */}
+            <div className="relative z-10 flex w-[58%] min-w-0 flex-col justify-center px-3 py-2 pb-4 sm:w-[60%] sm:px-9 sm:py-8 lg:w-[55%] lg:px-12">
+
+              <p className="mb-1 text-[6px] font-bold uppercase tracking-[0.06em] text-slate-600 min-[400px]:text-[8px] sm:mb-3 sm:text-xs sm:tracking-[0.2em]">
                 {slide.eyebrow}
               </p>
 
               <h1
-                className={`text-3xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl ${slide.accent}`}
+                className={`text-[17px] font-black leading-[1.05] tracking-tight min-[400px]:text-[23px] sm:text-5xl lg:text-6xl ${slide.accent}`}
               >
                 {slide.title}
               </h1>
 
-              <p className="mt-3 max-w-xs text-xs font-medium leading-5 text-slate-600 sm:mt-4 sm:text-sm sm:leading-6 lg:text-base">
+              <p className="mt-1 max-w-xs text-[7px] font-medium leading-[1.3] text-slate-600 min-[400px]:text-[9px] sm:mt-4 sm:text-sm sm:leading-6 lg:text-base">
                 {slide.subtitle}
               </p>
 
-              <div className="mt-5 sm:mt-7">
-                <p className="text-[10px] font-semibold text-slate-600 sm:text-xs">
+              {/* PRICE */}
+              <div className="mt-2 sm:mt-7">
+                <p className="text-[7px] font-semibold text-slate-600 sm:text-xs">
                   Starting from
                 </p>
-                <p className="mt-1 flex flex-wrap items-baseline gap-1">
-                  <span className="text-3xl font-black tracking-tight text-orange-500 sm:text-5xl lg:text-6xl">
+
+                <p className="mt-0.5 flex flex-wrap items-baseline gap-1 sm:mt-1">
+                  <span className="text-[19px] font-black tracking-tight text-orange-500 min-[400px]:text-2xl sm:text-5xl lg:text-6xl">
                     ৳{slide.price}
                   </span>
-                  <span className="text-xs font-bold text-slate-700 sm:text-sm">
+
+                  <span className="text-[7px] font-bold text-slate-700 sm:text-sm">
                     onwards
                   </span>
                 </p>
               </div>
 
+              {/* SHOP BUTTON */}
               <Link
                 href={slide.href}
-                className="mt-5 inline-flex w-fit items-center gap-2 rounded-md bg-[#0b1d38] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-blue-700 sm:mt-6 sm:px-5 sm:py-3 sm:text-sm"
+                className="mt-2 inline-flex w-fit items-center gap-1 rounded bg-[#0b1d38] px-2 py-1.5 text-[7px] font-bold text-white transition hover:bg-blue-700 min-[400px]:text-[9px] sm:mt-6 sm:gap-2 sm:rounded-md sm:px-5 sm:py-3 sm:text-sm"
               >
                 {slide.button}
-                <ArrowUpRight size={16} />
+                <ArrowUpRight className="h-3 w-3 sm:h-4 sm:w-4" />
               </Link>
             </div>
 
-            {/* Product image */}
-            <div className="absolute inset-y-0 right-0 w-[51%] sm:w-[52%]">
+            {/* PRODUCT IMAGE */}
+            <div className="absolute inset-y-0 right-0 z-0 w-[54%] sm:w-[52%]">
               <div
                 key={slide.image}
-                className="absolute inset-0 bg-cover bg-center transition-all duration-500"
-                style={{ backgroundImage: `url("${slide.image}")` }}
                 role="img"
                 aria-label={slide.title}
+                className="absolute inset-0 bg-cover bg-center transition-all duration-500"
+                style={{
+                  backgroundImage: `url("${slide.image}")`,
+                }}
               />
+
               <div className="absolute inset-0 bg-linear-to-r from-blue-50/90 via-blue-50/20 to-transparent" />
-              <div className="absolute inset-0 bg-linear-to-t from-white/20 to-transparent" />
             </div>
 
-            {/* Previous */}
+            {/* PREVIOUS BUTTON */}
+
             <button
               type="button"
               onClick={previousSlide}
               aria-label="Previous banner"
-              className="absolute left-2 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-slate-700 shadow-md transition hover:bg-blue-600 hover:text-white sm:left-3 sm:h-9 sm:w-9"
+              className="absolute left-1 top-1/2 z-20 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-sm transition hover:bg-blue-600 hover:text-white sm:left-3 sm:h-9 sm:w-9"
             >
-              <ChevronLeft size={20} />
+              <ChevronLeft className="h-3 w-3 sm:h-5 sm:w-5" />
             </button>
 
-            {/* Next */}
+            {/* NEXT BUTTON */}
             <button
               type="button"
               onClick={nextSlide}
               aria-label="Next banner"
-              className="absolute right-2 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-slate-700 shadow-md transition hover:bg-blue-600 hover:text-white sm:right-3 sm:h-9 sm:w-9"
+              className="absolute right-1 top-1/2 z-20 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-sm transition hover:bg-blue-600 hover:text-white sm:right-3 sm:h-9 sm:w-9"
             >
-              <ChevronRight size={20} />
+              <ChevronRight className="h-3 w-3 sm:h-5 sm:w-5" />
             </button>
 
-            {/* Indicators */}
-            <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 sm:bottom-4">
+            {/* SLIDER INDICATORS */}
+            <div className="absolute bottom-1.5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 sm:bottom-4 sm:gap-1.5">
               {slides.map((item, index) => (
                 <button
                   key={item.title}
                   type="button"
                   aria-label={`Show banner ${index + 1}`}
-                  aria-current={activeSlide === index}
-                  onClick={() => setActiveSlide(index)}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                  aria-current={
                     activeSlide === index
-                      ? "w-7 bg-orange-500"
-                      : "w-1.5 bg-white ring-1 ring-slate-300 hover:bg-orange-300"
-                  }`}
+                      ? "true"
+                      : undefined
+                  }
+                  onClick={() => setActiveSlide(index)}
+                  className={`h-1 rounded-full transition-all duration-300 sm:h-1.5 ${activeSlide === index
+                    ? "w-5 bg-orange-500 sm:w-7"
+                    : "w-1 bg-white ring-1 ring-slate-300 sm:w-1.5"
+                    }`}
                 />
               ))}
             </div>
           </div>
 
-          {/* Right promotional banners */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            {/* Promotion one */}
+          {/* TWO PROMOTIONS SIDE BY SIDE ON MOBILE */}
+          <div className="grid min-w-0 grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-1">
+
+            {/* PROMOTION ONE */}
             <Link
               href="/offers"
-              className="group relative isolate flex min-h-40 overflow-hidden rounded-lg bg-[#fff4df] sm:min-h-47.5 lg:aspect-[1.78/1] lg:min-h-0"
+              className="group relative isolate flex aspect-[1.85/1] min-w-0 overflow-hidden rounded-md bg-[#fff4df] sm:aspect-[1.85/1] sm:rounded-lg lg:aspect-[1.78/1]"
             >
               <div
                 className="absolute inset-0 -z-10 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
@@ -219,26 +261,32 @@ export default function HeroBanner() {
                     "url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=85')",
                 }}
               />
+
               <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#fff8e9]/95 via-[#fff8e9]/80 to-[#fff8e9]/10" />
 
-              <div className="flex w-[72%] flex-col justify-center p-5 sm:p-6">
-                <span className="text-[9px] font-extrabold uppercase tracking-[0.18em] text-orange-600 sm:text-[10px]">
+              <div className="flex w-[85%] min-w-0 flex-col justify-center p-2 sm:w-[72%] sm:p-6">
+                <span className="text-[6px] font-extrabold uppercase tracking-wide text-orange-600 sm:text-[10px]">
                   Special Offers
                 </span>
-                <h2 className="mt-2 text-2xl font-black leading-tight text-slate-900 sm:text-3xl">
+
+                <h2 className="mt-0.5 text-[13px] font-black leading-tight text-slate-900 min-[400px]:text-base sm:mt-2 sm:text-3xl">
                   Exclusive
-                  <span className="block text-orange-600">Deals</span>
+                  <span className="block text-orange-600">
+                    Deals
+                  </span>
                 </h2>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-slate-800">
-                  Shop Offers <ArrowRightIcon />
+
+                <span className="mt-1 inline-flex items-center gap-0.5 text-[7px] font-bold text-slate-800 sm:mt-3 sm:gap-1 sm:text-xs">
+                  Shop Offers
+                  <ChevronRight className="h-2.5 w-2.5 sm:h-4 sm:w-4" />
                 </span>
               </div>
             </Link>
 
-            {/* Promotion two */}
+            {/* PROMOTION TWO */}
             <Link
               href="/gadgets"
-              className="group relative isolate flex min-h-40 overflow-hidden rounded-lg bg-[#f1f4ff] sm:min-h-47.5 lg:aspect-[1.78/1] lg:min-h-0"
+              className="group relative isolate flex aspect-[1.85/1] min-w-0 overflow-hidden rounded-md bg-[#f1f4ff] sm:aspect-[1.85/1] sm:rounded-lg lg:aspect-[1.78/1]"
             >
               <div
                 className="absolute inset-0 -z-10 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
@@ -247,65 +295,59 @@ export default function HeroBanner() {
                     "url('https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=85')",
                 }}
               />
+
               <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#f3f5ff]/95 via-[#f3f5ff]/75 to-transparent" />
 
-              <div className="flex w-[72%] flex-col justify-center p-5 sm:p-6">
-                <span className="text-[9px] font-extrabold uppercase tracking-[0.18em] text-blue-700 sm:text-[10px]">
+              <div className="flex w-[85%] min-w-0 flex-col justify-center p-2 sm:w-[72%] sm:p-6">
+                <span className="text-[6px] font-extrabold uppercase tracking-wide text-blue-700 sm:text-[10px]">
                   Find Your Next Gadget
                 </span>
-                <h2 className="mt-2 text-2xl font-black leading-tight text-slate-900 sm:text-3xl">
+
+                <h2 className="mt-0.5 text-[13px] font-black leading-tight text-slate-900 min-[400px]:text-base sm:mt-2 sm:text-3xl">
                   Tech for
-                  <span className="block text-blue-700">Every Day</span>
+                  <span className="block text-blue-700">
+                    Every Day
+                  </span>
                 </h2>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-slate-800">
-                  Explore Gadgets <ArrowRightIcon />
+
+                <span className="mt-1 inline-flex items-center gap-0.5 text-[7px] font-bold text-slate-800 sm:mt-3 sm:gap-1 sm:text-xs">
+                  Explore Gadgets
+                  <ChevronRight className="h-2.5 w-2.5 sm:h-4 sm:w-4" />
                 </span>
               </div>
             </Link>
           </div>
         </div>
 
-        {/* Service highlights */}
-        <div className="mt-4 grid grid-cols-2 overflow-hidden rounded-xl border border-slate-200 bg-[#fafafa] sm:grid-cols-3 lg:grid-cols-5">
-          {services.map((service, index) => {
+        {/* SERVICE BAR - DESKTOP/TABLET ONLY */}
+        <div className="mt-4 hidden grid-cols-3 overflow-hidden rounded-xl border border-slate-200 bg-[#fafafa] sm:grid lg:grid-cols-5">
+          {services.map((service) => {
             const Icon = service.icon;
-
             return (
-              <Link
+              <div
                 key={service.title}
-                href={service.href}
-                className={`flex min-h-19 items-center gap-2.5 px-3 py-4 transition hover:bg-blue-50 sm:gap-3 sm:px-4 ${
-                  index !== services.length - 1
-                    ? "border-b border-slate-200 sm:border-b-0 lg:border-r"
-                    : ""
-                } ${
-                  index === 0 || index === 2 || index === 4
-                    ? "sm:border-r"
-                    : ""
-                }`}
+                className="flex min-h-19 items-center gap-2.5 border-r border-b border-slate-200 px-3 py-4 transition hover:bg-blue-50 lg:border-b-0"
               >
                 <Icon
                   size={25}
                   strokeWidth={1.6}
                   className={`shrink-0 ${service.color}`}
                 />
+
                 <span className="min-w-0">
-                  <span className="block text-[11px] font-semibold leading-4 text-slate-800 sm:text-xs lg:text-[13px]">
+                  <span className="block text-[11px] font-semibold leading-4 text-slate-800 lg:text-[13px]">
                     {service.title}
                   </span>
+
                   <span className="mt-1 hidden text-[10px] leading-4 text-slate-500 xl:block">
                     {service.subtitle}
                   </span>
                 </span>
-              </Link>
+              </div>
             );
           })}
         </div>
       </div>
     </section>
   );
-}
-
-function ArrowRightIcon() {
-  return <ChevronRight size={14} />;
 }

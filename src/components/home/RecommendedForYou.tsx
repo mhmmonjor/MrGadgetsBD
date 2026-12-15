@@ -110,7 +110,7 @@ export default function RecommendedForYou() {
   }
 
   return (
-    <section className="bg-white py-14 sm:py-16 lg:py-20">
+    <section className="bg-white py-14 sm:py-16 lg:py-10">
       <div className="mx-auto max-w-352.5 px-4 sm:px-6 lg:px-8">
         <div className="mb-7 flex items-end justify-between gap-3 sm:mb-9">
           <div>

@@ -185,7 +185,7 @@ export default function LifestyleCollection() {
   }
 
   return (
-    <section className="overflow-hidden bg-white py-14 sm:py-16 lg:py-20">
+    <section className="overflow-hidden bg-white py-14 sm:py-16 lg:py-10">
       <div className="mx-auto max-w-352.5 px-4 sm:px-6 lg:px-8">
         {/* Collection banner */}
         <div className="relative mb-8 overflow-hidden rounded-2xl bg-[#0B1F3A] px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
